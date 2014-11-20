@@ -74,7 +74,8 @@ install(TARGETS robotino_safety_node
     </li>
   </ol>
   </li>
-  <li> Enfin executer <code>catkin_make</code>. En cas de bug essayer un <code>source ~/catkin_ws/devel/setup.sh</code> puis <code>catkin_make</code>.  </li>
+  <li> Enfin executer <code>catkin_make</code>. En cas de bug essayer un <code>catkin_make --pkg robotino_msgs
+</code> puis <code>catkin_make</code>.  </li>
 </ol>
 ==Utilisation==
 Dans le Dossier <code>~/catkin_ws</code> exécuter : 
