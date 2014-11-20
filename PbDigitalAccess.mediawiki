@@ -1,0 +1,32 @@
+Correction de bug du topic /digital_readings. Le problème est probablement issu d'une évolution de l'API2 de robotino non reportée dans le noeud ROS.
+Les modifications à faire sont les suivantes : 
+<ul>
+  <li><p>
+    Dans le fichier <code>~/catkin_ws/src/robotino-ros-pkg/robotino_node/include/DigitalInputArrayROS.h</code>. <br />
+    Modifier le prototype de fonction :  <br />
+    <code>void valuesChangedEvent(const bool* values, unsigned int size);</code>  <br />
+    en  <br />
+    <code>virtual void valuesChangedEvent(const int* values, unsigned int size);</code>
+  </p></li> 
+  <li><p>
+    Dans le fichier <code>~/catkin_ws/src/robotino-ros-pkg/robotino_node/src/DigitalInputArrayROS.cpp</code><br />
+    Modifier le nom de la fonction :  <br />
+    <code>void DigitalInputArrayROS::valuesChangedEvent(const bool* values, unsigned int size)</code>  <br />
+    en  <br />
+    <code>void DigitalInputArrayROS::valuesChangedEvent(const int* values, unsigned int size)</code>
+  </p></li>
+  <li><p>
+    Dans le corps de la fonction : remplacer la ligne 33 :  <br />
+    <code>memcpy( digital_msg_.values.data(), values, size * sizeof( bool ) );</code> <br />
+    par le code suivant :  <br />
+ <pre>for (int idx=0; idx<size; ++idx) 
+ { 
+     digital_msg_.values[idx] = (bool)values[idx]; 
+ }</pre>
+  </p></li>
+  <li><p>
+    et recompiler le package robotino.
+  </p></li>
+</ul>
+
+TODO faire le même type de modification pour le topic <code>/set_digital_values</code>
