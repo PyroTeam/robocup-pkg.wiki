@@ -16,7 +16,7 @@
           Commenter la ligne 21 :<br />
           <code>//#include "KinectROS.h"</code><br />
           Commenter la ligne 67 :<br />
-          <code>//#KinectROS kinect_;</code></p>
+          <code>//KinectROS kinect_;</code></p>
       </li>
       <li><p>Dans le fichier <code>~/catkin_ws/src/robotino-ros-pkg/robotino_node/src/RobotinoNode.cpp</code>:<br />
           Commenter la ligne 50 :<br />
