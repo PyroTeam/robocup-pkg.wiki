@@ -4,8 +4,13 @@
   <li> [http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment Configurer ROS]
   <li> Installer l'[http://wiki.openrobotino.org/index.php?title=API2_quickstart API2].</li>
   <li> Obtenir les sources des noeuds ROS du robotino : <br />
-  <code>svn co http://svn.openrobotino.org/robotino-ros-pkg/branches/robotino/migrate_to_catkin/ robotino-ros-pkg</code></li>
-  <li> Modifier les sources pour corriger les bugs
+Dans <code>catkin_ws/src/</code> <br />
+'''Version "déjà corrigée" (fait maison) : '''<br />
+<code>git clone https://github.com/PyroTeam/robotino-pkg.git</code><br />
+Version originale : <br />
+  <code>svn co http://svn.openrobotino.org/robotino-ros-pkg/branches/robotino/migrate_to_catkin/ robotino-ros-pkg</code>
+</li>
+  <li> Modifier les sources pour corriger les bugs '''(Non nécessaire si utilisation des sources "déjà corrigées")'''
   <ol>
     <li> Supprimer les références concernant le Kinect, le noeud utilise une version trop ancienne de la bibliothèque PCL
     <ul>
@@ -75,7 +80,7 @@ install(TARGETS robotino_safety_node
     </li>
   </ol>
   </li>
-  <li> Enfin executer <code>catkin_make</code>. En cas de bug essayer un <code>catkin_make --pkg robotino_msgs
+  <li> Enfin executer <code>catkin_make</code>. <br />En cas de bug essayer un <code>catkin_make --pkg robotino_msgs
 </code> puis <code>catkin_make</code>.  </li>
 </ol>
 ==Utilisation==
