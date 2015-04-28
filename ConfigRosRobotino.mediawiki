@@ -1,6 +1,6 @@
 ==Installation==
 <ol>
-  <li> Installer la version Hydro de [http://wiki.ros.org/hydro/Installation/Ubuntu ROS].</li>
+  <li> Installer la version indigo de [http://wiki.ros.org/indigo/Installation/Ubuntu ROS].</li>
   <li> [http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment Configurer ROS]
   <li> Installer l'[http://wiki.openrobotino.org/index.php?title=API2_quickstart API2].</li>
   <li> Obtenir les sources des noeuds ROS du robotino : <br />
