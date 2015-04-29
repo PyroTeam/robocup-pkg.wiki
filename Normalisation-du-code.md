@@ -58,7 +58,7 @@ Exemple d'en-tête :+1: :
 	 *
 	 */
 
-Commentaires d'explication en Français. Anglais acceptable pour des petits commentaires facilement compréhensible par tous.
+Commentaires d'explication en Français. Anglais acceptable pour des petits commentaires facilement compréhensibles par tous.
 
 Tuto Doxygen sur [developpez.com](http://franckh.developpez.com/tutoriels/outils/doxygen/)
 
