@@ -106,7 +106,8 @@ Ou en format court et syntéthique : [MASTERING MARKDOWN](https://guides.github.
 
 Il doit contenir la liste des noeuds et launchfiles et si possible une description, le reste c'est à votre guise.
 
-````
+**Exemple :**
+````markdown
 example_package
 ==============
 Package d'exemple
