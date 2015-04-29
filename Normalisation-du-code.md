@@ -96,13 +96,15 @@ set_target_properties(action_node PROPERTIES COMPILE_FLAGS "-g3 -std=c++0x")
 ### Nommage des fichiers
 ------------------------
 Les fichiers qui contiennent les fonctions `main()` de vos noeuds doivent finir par `_node`.  
-Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant écrit en UpperCamelCase (commençant par une majuscule).
+Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant écrit en `UpperCamelCase` (commençant par une majuscule).
 
 ### README
 ----------
 Un README par package, vous pouvez utiliser la syntaxe Mardown plus jolie quand on regarde sur GitHub (ou directement éditer le README sur GitHub). Cette page wiki est rédigée en Markdown ...  
 [Markdown Basics](https://help.github.com/articles/markdown-basics/) & [Markdown Enhanced for GitHub](https://help.github.com/articles/github-flavored-markdown/)  
 Ou en format court et syntéthique : (MASTERING MARKDOWN)[https://guides.github.com/features/mastering-markdown/]
+
+Il doit contenir la liste des noeuds et launchfiles et si possible une description, le reste c'est à votre guise.
 
 ````
 example_package
