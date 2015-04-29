@@ -102,7 +102,7 @@ Les fichiers de classes doivent porter le nom de la classe, le nom de classe ét
 ----------
 Un README par package, vous pouvez utiliser la syntaxe Mardown plus jolie quand on regarde sur GitHub (ou directement éditer le README sur GitHub). Cette page wiki est rédigée en Markdown ...  
 [Markdown Basics](https://help.github.com/articles/markdown-basics/) & [Markdown Enhanced for GitHub](https://help.github.com/articles/github-flavored-markdown/)  
-Ou en format court et syntéthique : (MASTERING MARKDOWN)[https://guides.github.com/features/mastering-markdown/]
+Ou en format court et syntéthique : [MASTERING MARKDOWN](https://guides.github.com/features/mastering-markdown/)
 
 Il doit contenir la liste des noeuds et launchfiles et si possible une description, le reste c'est à votre guise.
 
@@ -135,6 +135,4 @@ Avancement
 * [ ] Faire marcher tout ça, :laughing: 
 ````
 
-Ce qui donnera cet (exemple de README)[https://github.com/PyroTeam/robocup-pkg/wiki/Exemple-de-README]
-
-Nomm
+Ce qui donnera cet [exemple de README](https://github.com/PyroTeam/robocup-pkg/wiki/Exemple-de-README)
