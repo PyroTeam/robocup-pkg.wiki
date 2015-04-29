@@ -30,14 +30,15 @@ C'est une bonne pratique pour éviter de se fatiguer les yeux, ne jamais avoir �
 
 Quand vous revenez à la ligne sur un IF ou appel de fonctions, essayez d'aligner les expressions où arguments sur le premier (à la tabulation près).
 
-### Nommage des variables
+### Nommage des variables et fonctions
 ---------------------
-lowerCamelCase
-m_classMemberVariable
-g_globalVariable
-s_staticVariable
-c_constantVariable
-DEFINE_CONSTANT_VARIABLE
+Variables et fonctions en lowerCamelCase. Ajout d'un préfixe sur les variables spéciales : 
+
+	g_globalVariable 
+	m_classMemberVariable   
+	s_staticVariable  
+	c_constantVariable  
+	DEFINE_CONSTANT_VARIABLE 
 
 ### Commentaires et en-têtes
 ----------------------------
