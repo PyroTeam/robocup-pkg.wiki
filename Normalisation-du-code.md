@@ -24,9 +24,9 @@ void a_function(void)
     finalthing();
 }
 ````
-Tabulation avec des espaces, 4 espace la tabulation.
+Tabulation avec des espaces, **4** espace la tabulation.
 
-Essayer de ne pas dépasser les 80 caractères en largeur (cas des tests de IF à rallonge, appel de fonctions à rallonge). Certains éditeurs affiche une ligne pour marquer les 80 caractères, c'est le cas de Sublime Text en configuration initiale. Sinon, View/Ruler/80  
+Essayer de ne pas dépasser les **80** caractères en largeur (cas des tests de IF à rallonge, appel de fonctions à rallonge). Certains éditeurs affichent une ligne pour marquer les 80 caractères, c'est le cas de Sublime Text en configuration initiale. Sinon, View/Ruler/80  
 C'est une bonne pratique pour éviter de se fatiguer les yeux, ne jamais avoir à scroller sur la droite et pouvoir spliter l'écran en deux fichiers raisonnablement lisibles (sans side-bar).
 
 Quand vous revenez à la ligne sur un IF ou appel de fonctions, essayez d'aligner les expressions où arguments sur le premier (à la tabulation près).
@@ -76,7 +76,7 @@ Tuto Doxygen sur [developpez.com](http://franckh.developpez.com/tutoriels/outils
 
     {some code here}
     
-#endif//_NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
+#endif //_NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
 ````
 
 ### CMakeLists
@@ -93,11 +93,46 @@ add_dependencies(action_node manager_msg_gencpp)
 set_target_properties(action_node PROPERTIES COMPILE_FLAGS "-g3 -std=c++0x")
 ````
 
+### Nommage des fichiers
+------------------------
+Les fichiers qui contiennent les fonctions `main()` de vos noeuds doivent finir par `_node`.  
+Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant écrit en UpperCamelCase (commençant par une majuscule).
+
 ### README
---------------
+----------
 Un README par package, vous pouvez utiliser la syntaxe Mardown plus jolie quand on regarde sur GitHub (ou directement éditer le README sur GitHub). Cette page wiki est rédigée en Markdown ...  
-[Markdown Basics](https://help.github.com/articles/markdown-basics/) & [Markdown Enhanced for GitHub](https://help.github.com/articles/github-flavored-markdown/)
+[Markdown Basics](https://help.github.com/articles/markdown-basics/) & [Markdown Enhanced for GitHub](https://help.github.com/articles/github-flavored-markdown/)  
+Ou en format court et syntéthique : (MASTERING MARKDOWN)[https://guides.github.com/features/mastering-markdown/]
 
 ````
+example_package
+==============
+Package d'exemple
 
+Description
+-----------
+Un package bidon avec un README bien verbeux, codé avec la syntaxe Markdown. Oui, j'ai du temps à perdre ...
+
+Noeuds
+------
+* hello_world : affiche un `Hello World ! ` et quitte
+* i_am_ready : indique `I'm Ready` en boucle jusqu'à ce que t'ai compris ! (et même après en fait :neutral_face:)
+
+Launchfiles
+-----------
+* `helloWorld.launch` : lance le noeud hello_world, ni plus ni moins
+* `iMReady.launch` : lance le noeud i_am_ready, ni plus ni moins
+
+Scripts
+-------
+* `scriptExample.sh` : script d'exemple permettant de faire un jolie `Hello World ! `
+
+Avancement
+----------
+* [x] Rédiger un README
+* [ ] Faire marcher tout ça, :laughing: 
 ````
+
+Ce qui donnera cet (exemple de README)[https://github.com/PyroTeam/robocup-pkg/wiki/Exemple-de-README]
+
+Nomm
