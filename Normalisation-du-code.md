@@ -42,10 +42,25 @@ Variables et fonctions en lowerCamelCase. Ajout d'un préfixe sur les variables 
 
 ### Commentaires et en-têtes
 ----------------------------
-En-têtes de fichiers obligatoires, format Doxygen.
+En-têtes de fichiers obligatoires, format Doxygen.  
 En-tête de fonctions recommandées, format Doxygen.
 
+Exemple d'en-tête :+1: :
+
+	/**
+	 * \file main.c
+	 * \brief Programme de tests.
+	 * \author Franck.H
+	 * \version 0.1
+	 * \date 11 septembre 2007
+	 *
+	 * Programme de test pour l'objet de gestion des chaînes de caractères Str_t.
+	 *
+	 */
+
 Commentaires d'explication en Français. Anglais acceptable pour des petits commentaires facilement compréhensible par tous.
+
+Tuto Doxygen sur [developpez.com](http://franckh.developpez.com/tutoriels/outils/doxygen/)
 
 ### Protection auto-inclusion
 ----------------------------
@@ -56,4 +71,3 @@ Commentaires d'explication en Français. Anglais acceptable pour des petits comm
 		{some code here}
 		
 	#endif//_NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
-
