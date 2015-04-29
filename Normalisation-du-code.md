@@ -33,7 +33,8 @@ Quand vous revenez à la ligne sur un IF ou appel de fonctions, essayez d'aligne
 
 ### Nommage des variables et fonctions
 ---------------------
-Variables et fonctions en lowerCamelCase. Ajout d'un préfixe sur les variables spéciales : 
+Variables et fonctions en lowerCamelCase.  
+Ajout d'un préfixe sur les variables spéciales, constantes et énumérations en capitales : 
 
 ````c++ 
 global int 	    g_globalVariable 
@@ -41,6 +42,7 @@ private: int    m_classMemberVariable
 static int      s_staticVariable  
 const int       c_constantVariable  
 #define         DEFINE_CONSTANT_VARIABLE
+enum            name { ENUM_A = constexpr , ENUM_2 = constexpr , ... }
 ````
 
 ### Commentaires et en-têtes
