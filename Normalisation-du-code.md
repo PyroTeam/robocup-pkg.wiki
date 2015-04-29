@@ -77,6 +77,7 @@ Tuto Doxygen sur [developpez.com](http://franckh.developpez.com/tutoriels/outils
     {some code here}
     
 #endif//_NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
+````
 
 ### CMakeLists
 --------------
