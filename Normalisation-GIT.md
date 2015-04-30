@@ -10,6 +10,8 @@
         - `/navigation/localisation-devel`  
         - `/navigation/deplacement-devel`  
     - `/trait_im-devel`  
+    - `/simulator-devel`  
+    - `/misc-devel`  : DIVERS (Gripper, autres)
 
 ### Utilisation de l'architecture
 #### Principes de bases
@@ -40,7 +42,7 @@ Il est important que la review des pull request soit fait par quelqu'un ne trava
 
 https://help.github.com/articles/using-pull-requests/  
 
-### Aide
+### Aide (WIP)
 Si vous avez des questions sur ce qui précède ou ce qui suit, n'hésitez pas à poser les questions (à Valentin par exemple).  
 
 #### Liens utiles
@@ -53,3 +55,37 @@ https://www.atlassian.com/git/
 ##### Pousser une branche locale sur une distante
 
 ##### Merger
+
+### Nettoyage du git (WIP)
+#### Branches à garder
+- master
+- devel
+
+#### Branches à trier (cocher les branches à supprimer)
+- [x] feature/approche_finale  
+- [ ] feature/communication/interRobots  
+    *sera mergé dans /communication-devel, il faudra ensuite faire des features plus courts*
+- [ ] feature/communication/refBox  
+    *sera mergé dans /communication-devel, il faudra ensuite faire des features plus courts*
+- [ ] feature/gripper  
+    *sera mergé dans /misc-devel, il faudra ensuite faire des features plus courts*
+- [x] feature/manager/executeur_taches  
+- [x] feature/manager/generateur_taches  
+- [ ] feature/manager/testMerge  
+    *vérifier son intégration*
+- [ ] feature/navigation/SLAM  
+    *sera mergé dans /navigation/localisation-devel, il faudra ensuite faire des features plus courts*
+- [x] feature/navigation/deplacement-std  
+- [x] feature/navigation/deplacement_et_localisation  
+- [x] feature/navigation/pathfinder  
+- [x] feature/navigation/supervision_deplacement  
+- [x] feature/trait-im/ar-tag  
+- [x] feature/trait-im/gestion-feu  
+- [ ] feature/trait-im/gestion-feu-interpretation  
+    *des commits doivent encore traîner en local*
+- [x] misc/mergingTentative  
+- [ ] tmp/elise/evitementObstacle  
+- [ ] tmp/moyennageLandmarks  
+- [ ] tmp/valentin/exploDeliveryStation  
+    *des commits doivent encore traîner en local*
+- [x] tmp/vincent/exploDSPathfinder  
