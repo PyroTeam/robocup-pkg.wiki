@@ -1,6 +1,15 @@
 Installation et modification à réaliser en cas d'erreur
 =======================================================
 
+Robotino_msgs
+-------------
+Si vous n'avez pas récupérer le package robotino-pkg,
+
+    git clone https://github.com/PyroTeam/robotino-pkg
+Si vous l'avez récupérer, c'est qu'il n'est probablement pas à jour,
+
+    git pull https://github.com/PyroTeam/robotino-pkg  
+
 Eigen
 -----
 Dans le fichier <code>~/catkin_ws/robotino-pkg/robotino_safety/CmakeLists.txt</code>, remplacez la ligne : 
