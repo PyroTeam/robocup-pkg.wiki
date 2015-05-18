@@ -88,4 +88,11 @@ Attention pour la première ligne, le proxy de Polytech risque de poser problèm
 Protobuf
 ========
 
+Installation des différents packets : 
+
     sudo apt-get install libprotoc-dev libprotobuf-dev libprotobuf-c0-dev protobuf-c-compiler protobuf-compiler
+
+Un petit nettoyage : 
+
+    catkin_make clean
+    catkin_make rebuild_cache
