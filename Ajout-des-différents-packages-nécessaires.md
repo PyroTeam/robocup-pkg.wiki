@@ -3,21 +3,26 @@ Installation et modification à réaliser en cas d'erreur
 
 Eigen
 -----
-Dans le fichier <code>~/catkin_ws/robotino-pkg/robotino_safety/CmakeLists.txt</code>, remplacez la ligne :<br />
-<code>find_package(catkin REQUIRED COMPONENTS roscpp roslib laser_geometry tf robotino_node)</code>
+Dans le fichier <code>~/catkin_ws/robotino-pkg/robotino_safety/CmakeLists.txt</code>, remplacez la ligne : 
+
+    find_package(catkin REQUIRED COMPONENTS roscpp roslib laser_geometry tf robotino_node)
 par la ligne : 
-<code>find_package(catkin REQUIRED COMPONENTS roscpp roslib laser_geometry tf robotino_node cmake_modules)</code>
-<br /><br />
-Remplacez le paragraphe :
-<code>catkin_package( INCLUDE_DIRS include )</code>
+
+    find_package(catkin REQUIRED COMPONENTS roscpp roslib laser_geometry tf robotino_node cmake_modules)
+<br />
+Remplacez le paragraphe : 
+
+    catkin_package( INCLUDE_DIRS include )
 par:
-<code>catkin_package( INCLUDE_DIRS include /usr/include/eigen3 )</code>
+
+    catkin_package( INCLUDE_DIRS include /usr/include/eigen3 )
 <br />
 
 
 ar_track_alvar
 --------------
-<code>sudo apt-get install ros-indigo-ar-track-alvar</code><br/>
+
+    sudo apt-get install ros-indigo-ar-track-alvar</code>
 
 
 refBox
@@ -70,3 +75,8 @@ Attention pour la première ligne, le proxy de Polytech risque de poser problèm
     sudo add-apt-repository --yes ppa:xqms/opencv-nonfree 
     sudo apt-get update 
     sudo apt-get install libopencv-nonfree-dev
+<br />
+Protobuf
+========
+
+    sudo apt-get install libprotoc-dev libprotobuf-dev libprotobuf-c0-dev protobuf-c-compiler protobuf-compiler
