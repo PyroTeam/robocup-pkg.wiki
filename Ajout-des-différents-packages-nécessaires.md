@@ -6,7 +6,7 @@ Robotino_msgs
 Si vous n'avez pas récupéré le package robotino-pkg,
 
     git clone https://github.com/PyroTeam/robotino-pkg
-Si vous l'avez récupéré, c'est qu'il n'est probablement pas à jour,
+Si vous l'aviez déjà récupéré, c'est qu'il n'est probablement pas à jour,
 
     git pull https://github.com/PyroTeam/robotino-pkg  
 
