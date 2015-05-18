@@ -65,7 +65,8 @@ Installer la refBox (branche timn/rcll-2015) :
 <br />
 Opencv
 ======
-Attention pour la première ligne, le proxy de Polytech risque de poser problème 
+Attention pour la première ligne, le proxy de Polytech risque de poser problème
+ 
     sudo add-apt-repository --yes ppa:xqms/opencv-nonfree 
     sudo apt-get update 
     sudo apt-get install libopencv-nonfree-dev
