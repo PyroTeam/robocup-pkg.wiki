@@ -22,7 +22,7 @@ par:
 ar_track_alvar
 --------------
 
-    sudo apt-get install ros-indigo-ar-track-alvar</code>
+    sudo apt-get install ros-indigo-ar-track-alvar
 
 
 refBox
