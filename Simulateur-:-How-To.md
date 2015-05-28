@@ -14,7 +14,7 @@ git checkout feature/pyroTobotino && git pull   # Branche déjà présente en lo
 
 Il faut maintenant renseigner le chemin de ce dépôt de modèles à gazebo en modifiant `/usr/share/gazebo/setup.sh`.
 
-Ajoutez les entrées suivantes en bas du fichier. Changez la première ligne pour donner le chemin correct du dépôt de modèles :  
+Ajoutez les entrées suivantes en bas du fichier. <b>Changez la première ligne pour donner le chemin correct du dépôt de modèles</b> :  
 ````shell
 export GAZEBO_RCLL=/home/user/gazebo-rcll
 export GAZEBO_RESOURCE_PATH=$GAZEBO_RESOURCE_PATH:$GAZEBO_RCLL/worlds
@@ -39,7 +39,10 @@ Compilez les nœuds de robocup-pkg avec l'habituel `catkin_make` en vous assuran
 ````
 catkin_make -DCATKIN_BLACKLIST_PACKAGES=""     # Reset la blacklist
 ````
-
+Dans le répertoire gazebo-rcll/plugins, compilez à l'aide du  Makefile : 
+````
+make
+````
 Utilisation
 ===========
 Une fois le dépôt de modèle cloné, correctement renseigné dans les setup.h, gazebo installé et nos nœuds propre à la simulation compilés, le lancement de gazebo se fait en une seule ligne.  
