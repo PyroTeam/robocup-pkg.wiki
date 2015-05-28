@@ -39,7 +39,7 @@ Compilez les nœuds de robocup-pkg avec l'habituel `catkin_make` en vous assuran
 ````
 catkin_make -DCATKIN_BLACKLIST_PACKAGES=""     # Reset la blacklist
 ````
-Dans le répertoire gazebo-rcll/plugins, compilez à l'aide du  Makefile : 
+Dans le répertoire `gazebo-rcll/plugins`, compilez à l'aide du  Makefile : 
 ````
 make
 ````
