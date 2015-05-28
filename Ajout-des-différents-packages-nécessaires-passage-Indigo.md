@@ -31,7 +31,7 @@ par:
 ar_track_alvar
 --------------
 
-    sudo apt-get install ros-indigo-ar-track-alvar
+    sudo apt-get install ros-indigo-ar-track-alvar ros-indigo_usb-cam
 
 
 refBox
