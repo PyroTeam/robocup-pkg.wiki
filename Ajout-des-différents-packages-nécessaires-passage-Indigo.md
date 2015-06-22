@@ -12,7 +12,7 @@ Si vous l'aviez déjà récupéré, c'est qu'il n'est probablement pas à jour,
 
 Eigen
 -----
-Dans le fichier <code>~/catkin_ws/src/robotino-pkg/robotino_safety/CmakeLists.txt</code>, remplacez la ligne : 
+Dans le fichier <code>~/catkin_ws/src/robotino-pkg/robotino_safety/CMakeLists.txt</code>, remplacez la ligne : 
 
     find_package(catkin REQUIRED COMPONENTS roscpp roslib laser_geometry tf robotino_node)
 par la ligne : 
@@ -31,7 +31,7 @@ par:
 ar_track_alvar
 --------------
 
-    sudo apt-get install ros-indigo-ar-track-alvar ros-indigo_usb-cam
+    sudo apt-get install ros-indigo-ar-track-alvar ros-indigo-usb-cam
 
 
 refBox
