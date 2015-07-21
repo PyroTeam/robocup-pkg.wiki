@@ -9,7 +9,7 @@ C'est une fork du dépôt de la RoboCup Logistic League, contenant tous les mod�
 Placez vous sur la branche `feature/pyroRobotino` pour avoir nos modèles :  
 ````
 git checkout -t origin/feature/pyroRobotino     # Première fois, récupération de la branche distance
-git checkout feature/pyroTobotino && git pull   # Branche déjà présente en local
+git checkout feature/pyroRobotino && git pull   # Branche déjà présente en local
 ````
 
 Il faut maintenant renseigner le chemin de ce dépôt de modèles à gazebo en modifiant `/usr/share/gazebo/setup.sh`.
