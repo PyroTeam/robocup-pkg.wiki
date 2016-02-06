@@ -97,8 +97,14 @@ set_target_properties(action_node PROPERTIES COMPILE_FLAGS "-g3 -std=c++0x")
 
 ### Nommage des fichiers
 ------------------------
+On utilise lowerCamelCase pour nommer les fichiers de manière générale.
 Les fichiers qui contiennent les fonctions `main()` de vos noeuds doivent finir par `_node`.  
 Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant écrit en `UpperCamelCase` (commençant par une majuscule).
+
+fichierNormal.cpp
+UneClasseBienConcue.cpp
+fichierMain_node.cpp
+librairie_commune.cpp
 
 ### README
 ----------
