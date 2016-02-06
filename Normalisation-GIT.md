@@ -12,7 +12,7 @@ Le développement utilise des branches dont chacune a un rôle défini :
 
 - `/devel`, branche principale dédiée au développement : 
   * On y intègre les nouvelles fonctionnalités
-  * On utilise cette brnache pour les tests (sur simulateur, par exemple)
+  * On utilise cette branche pour les tests (sur simulateur, par exemple)
 
 - `/*-devel`, branche commune de partage, c'est une branche dédiée au développement nécessitant un travail plus important qu’une simple fonctionnalité : 
   * Ce type de branche est mis en place ponctuellement tout le temps de la réalisation de ce travail
@@ -21,11 +21,7 @@ Le développement utilise des branches dont chacune a un rôle défini :
 
 - `/work/USER_NAME/...` ou `/feature/USER_NAME/...`, branche de features ou l'on développe de nouvelles focntionnalités
   * Elles doivent avoir une durée de vie courte et être réintégrées le plus tôt possible à la branche de développement dont elles dépendent (`devel` ou `/*-devel`) 
-  * Elles ne doivent être utiliser que pour une implémenter une fonctionnalité spécifique (n'impactant que peu de nœuds, par exemple)
-
-**NB :** Chaque commit devrait compiler. Mais si vous faites un commit de sauvegarde qui ne compile pas, pour passer d'un ordi à l'autre par exemple, on ne vous en voudra pas de le faire dans un `/feature/*`à vous.
-
-Soit dit en passant, vous n'êtes pas obligé de pousser vos `/feature/*` si vous êtes seul à travailler dessus et sur un seul PC. C'est plus safe si un problème survient avec votre PC, mais pas obligatoire (surtout pour les branches qui vivent moins de 24H).
+  * Elles ne doivent être utiliser que pour implémenter une fonctionnalité spécifique (n'impactant que peu de nœuds, par exemple)
 
 ### Exemple sur une branche
 Chaque fois que vous avez une modification à faire sur le code, vous ouvrez une branche spécialement pour la modif, exemple : `/feature/USER_NAME/navigation/deplacement/correction_pathfinder` à partir de votre branche de référence (ou branche "parente"), ici `/devel`.  
