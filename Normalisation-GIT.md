@@ -1,37 +1,41 @@
 ## Normalisation du dépôt GitHub (Work In Progress)
 --------------------------------
 
-### Architecture souhaitée
-- `/master`  
-- `/devel`  
-    - `/communication-devel`  
-    - `/manager-devel`  
-    - `/navigation-devel`  
-        - `/navigation/localisation-devel`  
-        - `/navigation/deplacement-devel`  
-    - `/trait_im-devel`  
-    - `/simulator-devel`  
-    - `/misc-devel`  : DIVERS (Gripper, autres)
+### Principes de bases
+Ce qui se trouve dans les branches principales `/master` et `/devel` : 
+ * doit toujours compiler
+ * doit garder une cohérence fonctionnelle entre les nœuds
 
-### Utilisation de l'architecture
-#### Principes de bases
- * Ce qui est dans master est TOUJOURS déployable sur robots pour jouer un match.
- * Ce qui se trouve dans les branches `/devel` et `/*-devel` doit toujours compiler.  
+### Architecture
+Le développement utilise des branches dont chacune a un rôle défini :
+- `/master`, branche principale dans laquelle on a une version fonctionnelle et entièrement testée de nos nœuds. Cette branche doit être déployable sur nos robotinos.
+
+- `/devel`, branche principale dédiée au développement : 
+  * On y intègre les nouvelles fonctionnalités
+  * On utilise cette brnache pour les tests (sur simulateur, par exemple)
+
+- `/*-devel`, branche commune de partage, c'est une branche dédiée au développement nécessitant un travail plus important qu’une simple fonctionnalité : 
+  * Ce type de branche est mis en place ponctuellement tout le temps de la réalisation de ce travail
+  * Le travail impacte plusieurs noeuds, en remettant en cause leur dépendance et leur fonctionnement global
+  * Cependant, la branche doit pouvoir être synchronisée régulièrement avec devel
+
+- `/work/USER_NAME/...` ou `/feature/USER_NAME/...`, branche de features ou l'on développe de nouvelles focntionnalités
+  * Elles doivent avoir une durée de vie courte et être réintégrées le plus tôt possible à la branche de développement dont elles dépendent (`devel` ou `/*-devel`) 
+  * Elles ne doivent être utiliser que pour une implémenter une fonctionnalité spécifique (n'impactant que peu de nœuds, par exemple)
 
 **NB :** Chaque commit devrait compiler. Mais si vous faites un commit de sauvegarde qui ne compile pas, pour passer d'un ordi à l'autre par exemple, on ne vous en voudra pas de le faire dans un `/feature/*`à vous.
 
 Soit dit en passant, vous n'êtes pas obligé de pousser vos `/feature/*` si vous êtes seul à travailler dessus et sur un seul PC. C'est plus safe si un problème survient avec votre PC, mais pas obligatoire (surtout pour les branches qui vivent moins de 24H).
 
-#### Exemple sur une branche
-Chaque fois que vous avez une modification à faire sur le code, vous ouvrez une branche spécialement pour la modif, exemple : `/feature/navigation/deplacement/correction_pathfinder` à partir de votre branche de référence (ou branche "parente"), ici `/navigation/deplacement-devel`.  
+### Exemple sur une branche
+Chaque fois que vous avez une modification à faire sur le code, vous ouvrez une branche spécialement pour la modif, exemple : `/feature/USER_NAME/navigation/deplacement/correction_pathfinder` à partir de votre branche de référence (ou branche "parente"), ici `/devel`.  
 Pendant votre travail, vous restez en synchronisation avec la branche de référence, par exemple ici :  
 ````
-git merge origin/navigation/deplacement-devel
+git merge origin/devel
 ````
 Cette manip' est à faire à chaque fois qu'il y a du nouveau sur la branche parente.
 
 Une fois seulement que vous avez terminé votre feature ou que vous avez une modification (stable) significative à partager, vous merger vos changements dans votre branche "parente".  
-Le raisonnement est le même pour la branche de référence, vous devez rester synchro avec sa référence, ici /navigation-devel et merger les changements significatifs (stables) que vous voulez partagez aux autres qui bossent sur cette branche parente.   
 
 Le raisonnement s'applique jusqu'à la branche `/devel` à la différence près qu'on ne push pas dessus, on fait l'intégration des changements via une pull requests.  
 
@@ -56,36 +60,3 @@ https://www.atlassian.com/git/
 
 ##### Merger
 
-### Nettoyage du git (WIP)
-#### Branches à garder
-- master
-- devel
-
-#### Branches à trier (cocher les branches à supprimer)
-- [x] feature/approche_finale  
-- [ ] feature/communication/interRobots  
-    *sera mergé dans /communication-devel, il faudra ensuite faire des features plus courts*
-- [ ] feature/communication/refBox  
-    *sera mergé dans /communication-devel, il faudra ensuite faire des features plus courts*
-- [ ] feature/gripper  
-    *sera mergé dans /misc-devel, il faudra ensuite faire des features plus courts*
-- [x] feature/manager/executeur_taches  
-- [x] feature/manager/generateur_taches  
-- [ ] feature/manager/testMerge  
-    *vérifier son intégration*
-- [ ] feature/navigation/SLAM  
-    *sera mergé dans /navigation/localisation-devel, il faudra ensuite faire des features plus courts*
-- [x] feature/navigation/deplacement-std  
-- [x] feature/navigation/deplacement_et_localisation  
-- [x] feature/navigation/pathfinder  
-- [x] feature/navigation/supervision_deplacement  
-- [x] feature/trait-im/ar-tag  
-- [x] feature/trait-im/gestion-feu  
-- [ ] feature/trait-im/gestion-feu-interpretation  
-    *des commits doivent encore traîner en local*
-- [x] misc/mergingTentative  
-- [ ] tmp/elise/evitementObstacle  
-- [ ] tmp/moyennageLandmarks  
-- [ ] tmp/valentin/exploDeliveryStation  
-    *des commits doivent encore traîner en local*
-- [x] tmp/vincent/exploDSPathfinder  
