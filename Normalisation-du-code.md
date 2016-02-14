@@ -31,6 +31,9 @@ C'est une bonne pratique pour éviter de se fatiguer les yeux, ne jamais avoir �
 
 Quand vous revenez à la ligne sur un IF ou appel de fonctions, essayez d'aligner les expressions où arguments sur le premier (à la tabulation près).
 
+### Switch case - bonne pratique
+Quand un `case` ne se termine pas par un `break` ou un `return`, le fil d’exécution continuera dans le `case` suivant. Si c'est volontaire, ajoutez simplement un commentaire `/* FALLTRHOUGH */` pour faciliter la relecture du code.  
+
 ### Nommage des variables et fonctions
 ---------------------
 Variables et fonctions en lowerCamelCase.  
@@ -97,14 +100,18 @@ set_target_properties(action_node PROPERTIES COMPILE_FLAGS "-g3 -std=c++0x")
 
 ### Nommage des fichiers
 ------------------------
-On utilise lowerCamelCase pour nommer les fichiers de manière générale.
-Les fichiers qui contiennent les fonctions `main()` de vos noeuds doivent finir par `_node`.  
-Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant écrit en `UpperCamelCase` (commençant par une majuscule).
+Les fichiers qui contiennent les fonctions `main()` de vos nœuds doivent finir par le suffixe `_node` et respecter le nommage des nœuds ros, soit lowercase et underscore uniquement.  
+Les fichiers de classes doivent porter le nom de la classe, le nom de classe étant normalement écrit en `UpperCamelCase` (commençant par une majuscule).  
+On utilise lowerCamelCase pour nommer les autres fichiers de manière générale, comme les collections de fonctions par exemple.  
 
+Ce qui donne : 
 ````
-fichierNormal.cpp
-UneClasseBienConcue.cpp
-fichierMain_node.cpp
+simple_publisher_node.cpp
+MyClass.cpp
+AnotherClass.cpp
+turtlesim_node.cpp
+functionCollection.cpp
+gridUtils.cpp
 ````
 
 ### README
