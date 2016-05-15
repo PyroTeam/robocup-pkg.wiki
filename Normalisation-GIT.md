@@ -21,7 +21,7 @@ Le développement utilise des branches dont chacune a un rôle défini :
 
 - `/work/USER_NAME/...` ou `/feature/USER_NAME/...`, branche de features ou l'on développe de nouvelles focntionnalités
   * Elles doivent avoir une durée de vie courte et être réintégrées le plus tôt possible à la branche de développement dont elles dépendent (`devel` ou `/*-devel`) 
-  * Elles ne doivent être utiliser que pour implémenter une fonctionnalité spécifique (n'impactant que peu de nœuds, par exemple)
+  * Elles ne doivent être utilisées que pour implémenter une fonctionnalité spécifique (n'impactant que peu de nœuds, par exemple)
 
 ### Exemple sur une branche
 Chaque fois que vous avez une modification à faire sur le code, vous ouvrez une branche spécialement pour la modif, exemple : `/feature/USER_NAME/navigation/deplacement/correction_pathfinder` à partir de votre branche de référence (ou branche "parente"), ici `/devel`.  
