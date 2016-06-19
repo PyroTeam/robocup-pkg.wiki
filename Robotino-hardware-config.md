@@ -27,3 +27,21 @@ NB: Pour déterminer les VID et PID d'un device, utiliser `lsusb [-v]`.
     $ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
     ## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
     KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0666", GROUP="video", SYMLINK+="cam_tower"
+
+### Gestion des groupes
+Ajout puis suppression d'un utilisateur au groupe video.
+
+```ShellSession
+$ cat /etc/group | grep video
+video:x:44:
+Ajout de l'utilisateur `robotino' au groupe `video'...
+Ajout de l'utilisateur robotino au groupe video
+Fait.
+$ cat /etc/group | grep video
+video:x:44:robotino
+$ sudo deluser robotino video
+Suppression de l'utilisateur « robotino » du groupe « video »...
+Fait.
+$ cat /etc/group | grep video
+video:x:44:
+```
