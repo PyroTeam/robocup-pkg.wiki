@@ -2,3 +2,7 @@
 Les versions de logiciels utilisés sont : 
 * [Ubuntu 14.04](http://releases.ubuntu.com/14.04/)
 * ROS hydro : [Configuration de ROS pour le robotino](ConfigRosRobotino)
+
+### Cookbooks / HowTos
+ * Configuration hardware du robotino : [[Hardware|Robotino hardware config]]  
+ * Installation et utilisation du simulateur : [[Simulateur|Simulateur : How To]]
