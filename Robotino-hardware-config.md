@@ -1,5 +1,5 @@
 # Configuration hardware
- * [Plugable devices et permissions associées](#Plugable devices et permissions associées)
+ * [Plugable devices et permissions associées](#plugable-devices-et-permissions-associées)
  * [API2 / RPC daemon et permissions associées](#rpcd-et-permissions-associées)
 
 ## Plugable devices et permissions associées
