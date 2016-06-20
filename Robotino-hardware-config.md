@@ -1,6 +1,8 @@
 # Configuration hardware
+ * [Plugable devices et permissions associées](#Plugable devices et permissions associées)
+ * [API2 / RPC daemon et permissions associées](#RPCD et permissions associées)
 
-## Devices
+## Plugable devices et permissions associées
 Configuration des deux webcams logitech et du laser range finder hokuyo.
 
 Le but ici est de créer au démarrage ou au branchement des devices, des liens symboliques différenciant les trois périphériques. C'est surtout utile pour différencier les deux caméras qui, selon l'ordre de leur branchement, pourront apparaître soit sur `/dev/video0`, soit sur `/dev/video1`.  
@@ -19,31 +21,69 @@ NB: Pour déterminer les VID et PID d'un device, utiliser `lsusb [-v]`.
 ```ShellSession
 $ sudo vim /etc/udev/rules.d/42-hokuyo_URG-04LX-UG01.rules
 ## Laser range finder hokuyo in /dev/laserscan, group=dialout, "-rw" permission for all
-KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="laserscan"
+KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0660", GROUP="dialout", SYMLINK+="laserscan"
 
 $ sudo vim /etc/udev/rules.d/41-logitech_C920.rules
 ## Platform camera (C920) in /dev/cam_platform, group=video, "-rw" permission for all
-KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="082d", MODE="0666", GROUP="video", SYMLINK+="cam_platform"
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="082d", MODE="0660", GROUP="video", SYMLINK+="cam_platform"
 
 $ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
 ## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
-KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0666", GROUP="video", SYMLINK+="cam_tower"
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0660", GROUP="video", SYMLINK+="cam_tower"
 ```
 
 ### Gestion des groupes
 Ajout puis suppression d'un utilisateur au groupe video.
 
 ```ShellSession
-$ cat /etc/group | grep video
-video:x:44:
+$ cat /etc/group | grep GROUP
+video:x:00:
+$ sudo adduser robotino GROUP
+Ajout de l'utilisateur `robotino' au groupe `GROUP'...
+Ajout de l'utilisateur robotino au groupe GROUP
+Fait.
+$ cat /etc/group | grep GROUP
+video:x:00:robotino
+$ sudo deluser robotino GROUP
+Suppression de l'utilisateur « robotino » du groupe « GROUP »...
+Fait.
+$ cat /etc/group | grep GROUP
+video:x:00:
+```
+Comme les devices sont accociés aux groupes `dialout` et `video`, avec droits restreints aux groupe, il faut ajouter `robotino` à ces groupes
+```ShellSession
+$ sudo adduser robotino video
 Ajout de l'utilisateur `robotino' au groupe `video'...
 Ajout de l'utilisateur robotino au groupe video
 Fait.
-$ cat /etc/group | grep video
-video:x:44:robotino
-$ sudo deluser robotino video
-Suppression de l'utilisateur « robotino » du groupe « video »...
+$ sudo adduser robotino dialout
+Ajout de l'utilisateur `robotino' au groupe `dialout'...
+Ajout de l'utilisateur robotino au groupe dialout
 Fait.
-$ cat /etc/group | grep video
-video:x:44:
+```
+
+## RPCD et permissions associées
+Le robotino sous API2 utilise le démon RPCD pour contrôler à peu près tout. La communication entre `robotino_node` et RPCD se fait, en local, sur une Unix Domain Socket. En démarrant, RCPD créer un lien symbolique vers la socket au chemin suivant : `/tmp/__REC__RPC__12080__`.  
+Problème, nous n'avons pas les droits suffisants pour écrire dessus ; 
+
+```ShellSession
+$ ll /tmp/__REC__RPC__12080__
+srwxr-xr-x 1 root root 0 juin  20 09:24 /tmp/__REC__RPC__12080__=
+```
+
+Pour les obtenir dès le lancement de rcpd, il faut modifier `/etc/init/rpcd.conf` et ajouter :
+
+```ShellSession
+post-start script
+  sleep 5
+  chmod g+w /tmp/__REC__RPC__12080__
+end script
+```
+
+Et enfin ajouter `robotino` au group `root`.
+```ShellSession
+$ sudo adduser robotino root
+Ajout de l'utilisateur `robotino' au groupe `root'...
+Ajout de l'utilisateur robotino au groupe root
+Fait.
 ```
