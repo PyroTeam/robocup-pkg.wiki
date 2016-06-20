@@ -1,6 +1,6 @@
 # Configuration hardware
  * [Plugable devices et permissions associées](#Plugable devices et permissions associées)
- * [API2 / RPC daemon et permissions associées](#RPCD et permissions associées)
+ * [API2 / RPC daemon et permissions associées](#rpcd et permissions associées)
 
 ## Plugable devices et permissions associées
 Configuration des deux webcams logitech et du laser range finder hokuyo.
