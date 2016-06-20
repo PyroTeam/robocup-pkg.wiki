@@ -30,6 +30,9 @@ KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=
 $ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
 ## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
 KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0660", GROUP="video", SYMLINK+="cam_tower"
+
+# Detach daemon from laser node by disabling rule
+$ sudo mv /etc/udev/rules.d/99-laserd2.rules /etc/udev/rules.d/99-laserd2.rules.bak
 ```
 
 ### Gestion des groupes
