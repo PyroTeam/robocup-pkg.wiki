@@ -11,7 +11,7 @@ Cette configuration sera faite grâce à des règles [udev](https://doc.ubuntu-f
 ### Identifiants
 La caméra destinée à la lecture des feux tricolores est une Logitech C920, `VendorID: 0x046D`, `ProductID: 0x082D`.  
 La caméra destinée à la lecture des ARTag est une Logitech C270, `VendorID: 0x046D`, `ProductID: 0x0825`.  
-Le laser range finder est un Hokuyo URG-04LX-UG01, `VendorID: 0x15D1`, `ProductID: ??????`.
+Le laser range finder est un Hokuyo URG-04LX-UG01, `VendorID: 0x15D1`, `ProductID: 0x0000`.
 
 NB: Pour déterminer les VID et PID d'un device, utiliser `lsusb [-v]`.  
 
