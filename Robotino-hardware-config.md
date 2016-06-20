@@ -16,9 +16,9 @@ Le laser range finder est un Hokuyo URG-04LX-UG01, `VendorID: 0x15D1`, `ProductI
 NB: Pour déterminer les VID et PID d'un device, utiliser `lsusb [-v]`.  
 
 ### Udev rules
-    $ sudo vim /etc/udev/rules.d/42-hokuyo_URG-04LX-UG01.rules`
-    `## Laser range finder hokuyo in /dev/laserscan, group=dialout, "-rw" permission for all`
-    `KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="laserscan"
+    $ sudo vim /etc/udev/rules.d/42-hokuyo_URG-04LX-UG01.rules
+    ## Laser range finder hokuyo in /dev/laserscan, group=dialout, "-rw" permission for all
+    KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="laserscan"
 
     $ sudo vim /etc/udev/rules.d/41-logitech_C920.rules
     ## Platform camera (C920) in /dev/cam_platform, group=video, "-rw" permission for all
