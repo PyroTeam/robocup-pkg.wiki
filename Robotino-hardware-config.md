@@ -16,17 +16,19 @@ Le laser range finder est un Hokuyo URG-04LX-UG01, `VendorID: 0x15D1`, `ProductI
 NB: Pour déterminer les VID et PID d'un device, utiliser `lsusb [-v]`.  
 
 ### Udev rules
-    $ sudo vim /etc/udev/rules.d/42-hokuyo_URG-04LX-UG01.rules
-    ## Laser range finder hokuyo in /dev/laserscan, group=dialout, "-rw" permission for all
-    KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="laserscan"
+```ShellSession
+$ sudo vim /etc/udev/rules.d/42-hokuyo_URG-04LX-UG01.rules
+## Laser range finder hokuyo in /dev/laserscan, group=dialout, "-rw" permission for all
+KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="laserscan"
 
-    $ sudo vim /etc/udev/rules.d/41-logitech_C920.rules
-    ## Platform camera (C920) in /dev/cam_platform, group=video, "-rw" permission for all
-    KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="082d", MODE="0666", GROUP="video", SYMLINK+="cam_platform"
+$ sudo vim /etc/udev/rules.d/41-logitech_C920.rules
+## Platform camera (C920) in /dev/cam_platform, group=video, "-rw" permission for all
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="082d", MODE="0666", GROUP="video", SYMLINK+="cam_platform"
 
-    $ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
-    ## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
-    KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0666", GROUP="video", SYMLINK+="cam_tower"
+$ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
+## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0666", GROUP="video", SYMLINK+="cam_tower"
+```
 
 ### Gestion des groupes
 Ajout puis suppression d'un utilisateur au groupe video.
