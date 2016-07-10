@@ -31,6 +31,10 @@ $ sudo vim /etc/udev/rules.d/40-logitech_C270.rules
 ## Tower camera (C270) in /dev/cam_platform, group=video, "-rw" permission for all
 KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", MODE="0660", GROUP="video", SYMLINK+="cam_tower"
 
+$ sudo vim /etc/udev/rules.d/43-arduino_MEGA.rules
+## Arduino mega in /dev/arduino, group=dialout, "-rw" permission for all
+KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0010", MODE="0660", GROUP="dialout", SYMLINK+="arduino"
+
 # Detach daemon from laser node by disabling rule
 $ sudo mv /etc/udev/rules.d/99-laserd2.rules /etc/udev/rules.d/99-laserd2.rules.bak
 ```
