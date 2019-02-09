@@ -76,12 +76,12 @@ Tuto Doxygen sur [developpez.com](http://franckh.developpez.com/tutoriels/outils
 -----------------------------
 
 ````c++
-#ifndef _NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
-#define _NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
+#ifndef NOMDUPACKAGE_NOMDUFICHIER_H
+#define NOMDUPACKAGE_NOMDUFICHIER_H
 
     {some code here}
     
-#endif //_NOM_DU_PACKAGE__NOM_DU_FICHIER__H_
+#endif // NOMDUPACKAGE_NOMDUFICHIER_H
 ````
 
 ### CMakeLists
